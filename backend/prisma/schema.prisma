@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         String        @default("USER") 
+  balance      Int           @default(0)
+  createdAt    DateTime      @default(now())
+  orders       Order[]
+  payments     Payment[]
+  transactions Transaction[]
+  tickets      Ticket[]
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  title    String
+  slug     String    @unique
+  products Product[]
+}
+
+model Product {
+  id          Int       @id @default(autoincrement())
+  title       String
+  slug        String    @unique
+  description String
+  icon        String    @default("🎁")
+  active      Boolean   @default(true)
+  categoryId  Int
+  category    Category  @relation(fields: [categoryId], references: [id])
+  variants    Variant[]
+}
+
+
+model Variant {
+  id        Int        @id @default(autoincrement())
+  title     String
+  usdCents  Int // قیمت دلاری به سنت
+  active    Boolean    @default(true)
+  productId Int
+  product   Product    @relation(fields: [productId], references: [id])
+  codes     GiftCode[]
+  orders    Order[]
+}
+
+model GiftCode {
+  id        Int      @id @default(autoincrement())
+  code      String   @unique
+  variantId Int
+  variant   Variant  @relation(fields: [variantId], references: [id])
+  orderId   Int?     @unique
+  order     Order?   @relation(fields: [orderId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id])
+  variantId Int
+  variant   Variant   @relation(fields: [variantId], references: [id])
+  amount    Int 
+  status    String    @default("PENDING") 
+  delivery  String? 
+  createdAt DateTime  @default(now())
+  giftCode  GiftCode?
+  payments  Payment[]
+}
+
+
+model Payment {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  orderId   Int? 
+  order     Order?   @relation(fields: [orderId], references: [id])
+  amount    Int
+  status    String   @default("PENDING") // PENDING | SUCCESS | FAILED
+  createdAt DateTime @default(now())
+}
+
+model Transaction {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id])
+  amount      Int 
+  description String
+  createdAt   DateTime @default(now())
+}
+
+model Ticket {
+  id        Int             @id @default(autoincrement())
+  userId    Int
+  user      User            @relation(fields: [userId], references: [id])
+  subject   String
+  status    String          @default("OPEN") 
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  messages  TicketMessage[]
+}
+
+model TicketMessage {
+  id        Int      @id @default(autoincrement())
+  ticketId  Int
+  ticket    Ticket   @relation(fields: [ticketId], references: [id])
+  isAdmin   Boolean  @default(false)
+  body      String
+  createdAt DateTime @default(now())
+}
+
+model Setting {
+  key   String @id
+  value String
+}
