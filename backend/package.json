@@ -9,7 +9,7 @@
     "setup": "prisma db push && node prisma/seed.js"
   },
   "dependencies": {
-    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/adapter-pg": "^5.11.0",
     "@prisma/client": "^5.22.0",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
