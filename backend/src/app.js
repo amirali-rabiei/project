@@ -4,7 +4,7 @@ const errorHandler = require('./middleware/error')
 
 const app = express()
 
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:3001' }))
+app.use(cors({ origin: [process.env.CLIENT_URL, 'http://localhost:3001', 'https://irancardfront.vercel.app'] }))
 app.use(express.json({ limit: '100kb' }))
 
 app.use('/api/auth', require('./routes/auth'))
