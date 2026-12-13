@@ -31,5 +31,5 @@ async function signOut() {
     <slot />
   </main>
 
-  <footer class="footer">پروژه آموزشی — پرداخت‌ها آزمایشی هستند.</footer>
+  <footer class="footer">پروژه دانشگاهی — پرداخت‌ها آزمایشی هستند.</footer>
 </template>
