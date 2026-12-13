@@ -4,16 +4,15 @@ generator client {
 
 datasource db {
   provider = "sqlite"
-  url      = "file:./dev.db"
+  url      = env("DATABASE_URL")
 }
-
 
 model User {
   id           Int           @id @default(autoincrement())
   name         String
   email        String        @unique
   passwordHash String
-  role         String        @default("USER") 
+  role         String        @default("USER")
   balance      Int           @default(0)
   createdAt    DateTime      @default(now())
   orders       Order[]
@@ -40,7 +39,6 @@ model Product {
   category    Category  @relation(fields: [categoryId], references: [id])
   variants    Variant[]
 }
-
 
 model Variant {
   id        Int        @id @default(autoincrement())
@@ -69,21 +67,20 @@ model Order {
   user      User      @relation(fields: [userId], references: [id])
   variantId Int
   variant   Variant   @relation(fields: [variantId], references: [id])
-  amount    Int 
-  status    String    @default("PENDING") 
-  delivery  String? 
+  amount    Int
+  status    String    @default("PENDING")
+  delivery  String?
   createdAt DateTime  @default(now())
   giftCode  GiftCode?
   payments  Payment[]
 }
-
 
 model Payment {
   id        Int      @id @default(autoincrement())
   token     String   @unique
   userId    Int
   user      User     @relation(fields: [userId], references: [id])
-  orderId   Int? 
+  orderId   Int?
   order     Order?   @relation(fields: [orderId], references: [id])
   amount    Int
   status    String   @default("PENDING") // PENDING | SUCCESS | FAILED
@@ -94,7 +91,7 @@ model Transaction {
   id          Int      @id @default(autoincrement())
   userId      Int
   user        User     @relation(fields: [userId], references: [id])
-  amount      Int 
+  amount      Int
   description String
   createdAt   DateTime @default(now())
 }
@@ -104,7 +101,7 @@ model Ticket {
   userId    Int
   user      User            @relation(fields: [userId], references: [id])
   subject   String
-  status    String          @default("OPEN") 
+  status    String          @default("OPEN")
   createdAt DateTime        @default(now())
   updatedAt DateTime        @updatedAt
   messages  TicketMessage[]

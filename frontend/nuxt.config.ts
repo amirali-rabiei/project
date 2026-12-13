@@ -4,7 +4,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
   css: ['~/assets/main.css'],
   runtimeConfig: {
-    public: { apiBase: 'https://irancardbackend.vercel.app/api' },
+    public: { apiBase: 'http://localhost:4000/api' },
   },
   app: {
     head: {
